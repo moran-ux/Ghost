@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const base = '../../../packages/testing/test-data/src/fixtures/data/';
+const { settingsDefaults, settingsMeta } = await import(base + 'settings.ts');
+const { configData } = await import(base + 'config.ts');
+const { currentUserData } = await import(base + 'current-user.ts');
+const { labsDefaults } = await import(base + 'labs.ts');
+const settings = { ...settingsDefaults, title: 'The Daily Moran', description: 'Notes on product, design and engineering.', locale: 'en' };
+const list = Object.entries(settings).map(([key, value]) => ({ key, value }));
+list.push({ key: 'labs', value: JSON.stringify(labsDefaults) });
+fs.writeFileSync('__spring_canvas__/settings.json', JSON.stringify({ settings: list, meta: settingsMeta }));
+fs.writeFileSync('__spring_canvas__/config.json', JSON.stringify({ config: { ...configData.config, labs: labsDefaults } }));
+fs.writeFileSync('__spring_canvas__/me.json', JSON.stringify(currentUserData));
+console.log('ok');
